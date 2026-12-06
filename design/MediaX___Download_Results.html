@@ -1,0 +1,662 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Results — MediaX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="13a8066b3d7371ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#4D5B94',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#001551',
+        'accent': '#0284C7',
+        'on-accent': '#131313',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#1A1B23',
+        'inverse-on-surface': '#F0F0FB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. NAVIGATION BAR (MATCHES HOMEPAGE SHELL VERBATIM) -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin">
+        <div class="flex items-center justify-between h-16">
+          <a href="../homepage/MediaXHomepage.html#home" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"></path>
+                <path d="m7 11 5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-none">MediaX</span>
+            </span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="../homepage/MediaXHomepage.html#home" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Home</a>
+            <a href="../homepage/MediaXHomepage.html#all-tools" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">All Tools</a>
+            <a href="../homepage/MediaXHomepage.html#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">How It Works</a>
+            <a href="../homepage/MediaXHomepage.html#about-us" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About Us</a>
+            <a href="../homepage/MediaXHomepage.html#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Contact</a>
+          </nav>
+
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden md:hidden pb-gutter-md pt-gutter-sm border-t border-outline-variant/60">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="../homepage/MediaXHomepage.html#home" data-design-text-token="label-lg" class="px-gutter-sm py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">Home</a>
+            <a href="../homepage/MediaXHomepage.html#all-tools" data-design-text-token="label-lg" class="px-gutter-sm py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">All Tools</a>
+            <a href="../homepage/MediaXHomepage.html#how-it-works" data-design-text-token="label-lg" class="px-gutter-sm py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">How It Works</a>
+            <a href="../homepage/MediaXHomepage.html#about-us" data-design-text-token="label-lg" class="px-gutter-sm py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">About Us</a>
+            <a href="../homepage/MediaXHomepage.html#contact" data-design-text-token="label-lg" class="px-gutter-sm py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- TOP UNIVERSAL URL BAR (SINGLE INPUT MAINTAINED) -->
+      <section class="py-gutter-lg bg-surface-container-low border-b border-outline-variant/60">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <a href="../homepage/MediaXHomepage.html" data-design-text-token="label-md" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>Back to Home</span>
+            </a>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Download Everything. One Place.</span>
+          </div>
+
+          <form id="results-universal-form" novalidate class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant p-2 sm:p-2.5 shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-colors duration-state-change">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+              <div class="relative flex-1 flex flex-col sm:flex-row sm:items-center min-w-0 gap-gutter-xs sm:gap-0">
+                <div class="relative flex-1 flex items-center min-w-0">
+                  <span class="material-symbols-outlined absolute left-3 text-outline text-[20px] pointer-events-none" aria-hidden="true">link</span>
+                  <label for="results-media-url" class="sr-only">Universal media URL input</label>
+                  <input id="results-media-url" type="url" inputmode="url" autocomplete="off" value="https://www.youtube.com/watch?v=mediax-4k-workflow" placeholder="Paste your video, image or media link here..." class="w-full border-0 bg-transparent pl-10 pr-3 sm:pr-32 py-2.5 font-mono text-mono-md text-on-surface placeholder:font-body placeholder:text-body-sm sm:placeholder:text-body-md placeholder:text-outline focus:ring-0 focus:outline-none">
+                </div>
+                <div class="flex sm:absolute sm:right-1.5 items-center justify-end gap-1.5 px-1 sm:px-0 pb-1 sm:pb-0">
+                  <button id="results-clear-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" aria-label="Clear link" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Clear</span>
+                  </button>
+                  <button id="results-paste-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container hover:border-outline font-label text-label-md transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_paste</span>
+                    <span data-design-text-token="label-md">Paste</span>
+                  </button>
+                </div>
+              </div>
+
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Results Form Status Banner (Processing / Error) -->
+          <div id="results-status-error" role="alert" class="hidden rounded-lg border border-error/40 bg-error-container p-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-error-container text-[20px]" aria-hidden="true">error</span>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-error-container">Please enter a valid public media URL to fetch download options.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN DOWNLOAD RESULTS WORKSPACE -->
+      <section class="py-section-sm lg:py-16 bg-surface">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- LEFT COLUMN: MEDIA PREVIEW, TITLE, DURATION, DETECTED PLATFORM, ORIGINAL QUALITY -->
+          <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <article class="rounded-xl border border-outline-variant bg-surface-container-lowest overflow-hidden">
+              <!-- Media Preview -->
+              <div class="relative aspect-video bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcdYCa1pjqAqggd6iRwKds69BqDcwziUthThh4MWS3WhzTCXObhs48KbcnqF2e0vlVnZ6Ye_a4qeQoxIz0CteNq2k9sKnFjGp5I6V6e9DxakaH7pJDvN-mUHqJ1cAKUuafPJQXstyYKRCU23yAnUhYMYqs1BDO5ypcwysJ_gX8BQG5gYhZNdKhdmCIVa13ZVO7OK3M3vbj9U1fL2CzsVlXOpb-0aeb9x5qSDrdlKzMhCiy2pb3hStejfCgJGSC" alt="Preview frame of How Modern Creators Edit Vertical Video in 4K" class="w-full h-full object-cover" data-stitch-original-src="20f0f9d092db8f23===../../images/media_preview_thumb.jpg">
+                <div class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-inverse-surface/90 text-inverse-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smart_display</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">YouTube</span>
+                </div>
+                <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-inverse-surface/90 text-inverse-on-surface">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">04:18</span>
+                </div>
+              </div>
+
+              <!-- Metadata -->
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    <span>Public Media Verified</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">MP4 &amp; Audio Available</span>
+                </div>
+
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+                  How Modern Creators Edit Vertical Video in 4K
+                </h1>
+
+                <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Detected Platform</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">YouTube</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Duration</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">04:18</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Original Quality Quick Card -->
+            <div class="rounded-xl border border-primary/40 bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Recommended</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Original Source Quality</h2>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">2160p 4K • MP4 (Video + Audio) • 184.2 MB</p>
+                </div>
+                <span class="w-10 h-10 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hd</span>
+                </span>
+              </div>
+              <button data-download-trigger="Original Quality (2160p MP4)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download Original Quality</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- RIGHT COLUMN: AVAILABLE DOWNLOAD OPTIONS -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                  Available Download Options
+                </h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">
+                  Only genuinely available, authorized streams for this media link are listed below.
+                </p>
+              </div>
+            </div>
+
+            <!-- Live Download Feedback Banner -->
+            <div id="download-action-banner" aria-live="polite" class="hidden rounded-lg border border-success/40 bg-success-container px-gutter-md py-3">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-on-success-container text-[20px]" aria-hidden="true">downloading</span>
+                <p id="download-action-text" data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">Preparing your download...</p>
+              </div>
+            </div>
+
+            <!-- Format Category Tabs -->
+            <div role="tablist" aria-label="Download format categories" class="grid grid-cols-3 gap-gutter-xs p-1.5 rounded-lg bg-surface-container-low border border-outline-variant">
+              <button id="tab-video-audio" role="tab" aria-selected="true" aria-controls="panel-video-audio" type="button" class="tab-btn px-gutter-sm py-2.5 rounded bg-surface-container-lowest text-primary border border-outline-variant/80 font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Video + Audio</span>
+              </button>
+              <button id="tab-video-only" role="tab" aria-selected="false" aria-controls="panel-video-only" type="button" class="tab-btn px-gutter-sm py-2.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Video Only</span>
+              </button>
+              <button id="tab-audio-only" role="tab" aria-selected="false" aria-controls="panel-audio-only" type="button" class="tab-btn px-gutter-sm py-2.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Audio Only</span>
+              </button>
+            </div>
+
+            <!-- PANEL 1: VIDEO + AUDIO -->
+            <div id="panel-video-audio" role="tabpanel" aria-labelledby="tab-video-audio" class="rounded-xl border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant/60">
+              <!-- Row 1: 2160p Original -->
+              <div class="p-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">4k</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">2160p 4K</span>
+                      <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Original</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">MP4 • H.264 + AAC Stereo</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">184.2 MB</span>
+                  <button data-download-trigger="2160p 4K MP4 (Video + Audio)" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md">Download</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 2: 1080p Full HD -->
+              <div class="p-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hd</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">1080p Full HD</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">MP4 • H.264 + AAC Stereo</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">68.4 MB</span>
+                  <button data-download-trigger="1080p Full HD MP4 (Video + Audio)" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md">Download</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 3: 720p HD -->
+              <div class="p-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">movie</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">720p HD</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">MP4 • H.264 + AAC Stereo</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">31.8 MB</span>
+                  <button data-download-trigger="720p HD MP4 (Video + Audio)" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md">Download</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 4: 480p SD -->
+              <div class="p-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sd</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">480p Standard</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">MP4 • Compact mobile playback</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">16.5 MB</span>
+                  <button data-download-trigger="480p SD MP4 (Video + Audio)" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md">Download</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 2: VIDEO ONLY -->
+            <div id="panel-video-only" role="tabpanel" aria-labelledby="tab-video-only" class="hidden rounded-xl border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant/60">
+              <div class="p-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">2160p 4K (Video Only)</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">MP4 • Silent video stream</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">168.9 MB</span>
+                  <button data-download-trigger="2160p 4K Video Only" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md">Download</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">1080p Full HD (Video Only)</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">MP4 • Silent video stream</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">59.1 MB</span>
+                  <button data-download-trigger="1080p Full HD Video Only" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md">Download</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 3: AUDIO ONLY -->
+            <div id="panel-audio-only" role="tabpanel" aria-labelledby="tab-audio-only" class="hidden rounded-xl border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant/60">
+              <div class="p-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">audiotrack</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">MP3 • 320 kbps</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">High-bitrate extracted audio</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">9.8 MB</span>
+                  <button data-download-trigger="MP3 320 kbps Audio" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md">Download</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">graphic_eq</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">M4A • 256 kbps</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Original AAC audio container</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">7.4 MB</span>
+                  <button data-download-trigger="M4A 256 kbps Audio" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md">Download</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">album</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">WAV • Uncompressed</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Studio PCM audio export</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">44.6 MB</span>
+                  <button data-download-trigger="WAV Uncompressed Audio" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-md">Download</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (MATCHES HOMEPAGE SHELL VERBATIM) -->
+    <footer class="bg-inverse-surface text-inverse-on-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-12 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-outline/30">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="../homepage/MediaXHomepage.html#home" class="inline-flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12"></path>
+                  <path d="m7 11 5 5 5-5"></path>
+                  <path d="M5 20h14"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-inverse-on-surface">MediaX</span>
+            </a>
+            <p data-design-text-token="body-sm" class="text-body-sm text-outline-variant">Download Everything. One Place.</p>
+          </div>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm">
+            <a href="../homepage/MediaXHomepage.html#about-us" data-design-text-token="label-md" class="font-label text-label-md text-inverse-on-surface hover:text-secondary-container transition-colors duration-state-change">About</a>
+            <a href="mailto:support@mediax.app" data-design-text-token="label-md" class="font-label text-label-md text-inverse-on-surface hover:text-secondary-container transition-colors duration-state-change">Contact</a>
+            <a href="../homepage/MediaXHomepage.html#faq" data-design-text-token="label-md" class="font-label text-label-md text-inverse-on-surface hover:text-secondary-container transition-colors duration-state-change">Privacy Policy</a>
+            <a href="../homepage/MediaXHomepage.html#faq" data-design-text-token="label-md" class="font-label text-label-md text-inverse-on-surface hover:text-secondary-container transition-colors duration-state-change">Terms of Service</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="text-body-sm text-outline-variant">© 2026 MediaX. All rights reserved.</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-outline-variant text-balance">For personal, non-commercial use with public media links.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var menuDrawer = document.getElementById('mobile-nav-drawer');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+
+      if (menuToggle && menuDrawer && menuIcon) {
+        menuToggle.addEventListener('click', function () {
+          var isHidden = menuDrawer.classList.contains('hidden');
+          menuDrawer.classList.toggle('hidden');
+          menuToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          menuIcon.textContent = isHidden ? 'close' : 'menu';
+        });
+      }
+
+      var tabButtons = document.querySelectorAll('.tab-btn');
+      var panels = {
+        'tab-video-audio': document.getElementById('panel-video-audio'),
+        'tab-video-only': document.getElementById('panel-video-only'),
+        'tab-audio-only': document.getElementById('panel-audio-only')
+      };
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabButtons.forEach(function (other) {
+            other.setAttribute('aria-selected', 'false');
+            other.classList.remove('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant/80');
+            other.classList.add('text-on-surface-variant');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.add('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant/80');
+          btn.classList.remove('text-on-surface-variant');
+
+          Object.keys(panels).forEach(function (key) {
+            if (panels[key]) {
+              if (key === btn.id) {
+                panels[key].classList.remove('hidden');
+              } else {
+                panels[key].classList.add('hidden');
+              }
+            }
+          });
+        });
+      });
+
+      var banner = document.getElementById('download-action-banner');
+      var bannerText = document.getElementById('download-action-text');
+      document.querySelectorAll('[data-download-trigger]').forEach(function (dlBtn) {
+        dlBtn.addEventListener('click', function () {
+          var label = dlBtn.getAttribute('data-download-trigger') || 'media file';
+          if (banner && bannerText) {
+            bannerText.textContent = 'Starting download: ' + label;
+            banner.classList.remove('hidden');
+          }
+        });
+      });
+
+      var resultsForm = document.getElementById('results-universal-form');
+      var resultsInput = document.getElementById('results-media-url');
+      var resultsClear = document.getElementById('results-clear-btn');
+      var resultsPaste = document.getElementById('results-paste-btn');
+      var resultsError = document.getElementById('results-status-error');
+
+      if (resultsClear && resultsInput) {
+        resultsClear.addEventListener('click', function () {
+          resultsInput.value = '';
+          resultsClear.classList.add('hidden');
+          resultsInput.focus();
+        });
+      }
+
+      if (resultsInput && resultsClear) {
+        resultsInput.addEventListener('input', function () {
+          if (resultsInput.value.trim().length > 0) {
+            resultsClear.classList.remove('hidden');
+            resultsClear.classList.add('inline-flex');
+          } else {
+            resultsClear.classList.add('hidden');
+          }
+          if (resultsError) resultsError.classList.add('hidden');
+        });
+      }
+
+      if (resultsPaste && resultsInput) {
+        resultsPaste.addEventListener('click', function () {
+          resultsInput.value = 'https://www.instagram.com/reel/Cx9MediaXDemo/';
+          if (resultsClear) {
+            resultsClear.classList.remove('hidden');
+            resultsClear.classList.add('inline-flex');
+          }
+          if (resultsError) resultsError.classList.add('hidden');
+        });
+      }
+
+      if (resultsForm && resultsInput && resultsError) {
+        resultsForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = resultsInput.value.trim();
+          if (!val || val.indexOf('http') !== 0) {
+            resultsError.classList.remove('hidden');
+            resultsInput.focus();
+            return;
+          }
+          resultsError.classList.add('hidden');
+          if (banner && bannerText) {
+            bannerText.textContent = 'Updated download options for: ' + val;
+            banner.classList.remove('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

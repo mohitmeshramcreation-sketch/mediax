@@ -1,0 +1,6 @@
+{
+  "name": "MediaX",
+  "description": "Download Everything. One Place. Universal media downloader for public video, audio, and image links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

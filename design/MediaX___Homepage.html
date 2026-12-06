@@ -1,0 +1,953 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediaX — Download Everything. One Place.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="13a8066b3d7371ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#4D5B94',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCE1FF',
+        'on-secondary-container': '#001551',
+        'accent': '#0284C7',
+        'on-accent': '#131313',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#1A1B23',
+        'inverse-on-surface': '#F0F0FB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin">
+        <div class="flex items-center justify-between h-16">
+          <!-- Brand Logo -->
+          <a href="#home" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"></path>
+                <path d="m7 11 5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-none">MediaX</span>
+            </span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:text-primary-container transition-colors duration-state-change">Home</a>
+            <a href="#all-tools" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">All Tools</a>
+            <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">How It Works</a>
+            <a href="#about-us" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About Us</a>
+            <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Contact</a>
+          </nav>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden md:hidden pb-gutter-md pt-gutter-sm border-t border-outline-variant/60">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="#home" data-design-text-token="label-lg" class="px-gutter-sm py-2.5 rounded font-label text-label-lg text-primary bg-surface-container-low">Home</a>
+            <a href="#all-tools" data-design-text-token="label-lg" class="px-gutter-sm py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">All Tools</a>
+            <a href="#how-it-works" data-design-text-token="label-lg" class="px-gutter-sm py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">How It Works</a>
+            <a href="#about-us" data-design-text-token="label-lg" class="px-gutter-sm py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">About Us</a>
+            <a href="#contact" data-design-text-token="label-lg" class="px-gutter-sm py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION (SINGLE UNIVERSAL URL INPUT) -->
+      <section id="home" class="py-section-sm lg:py-section-lg bg-surface border-b border-outline-variant/60">
+        <div class="max-w-4xl mx-auto px-gutter-md sm:px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+          <!-- Tagline Pill -->
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant/40">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Download Everything. One Place.</span>
+          </div>
+
+          <!-- Hero Heading & Subtitle -->
+          <div class="flex flex-col items-center gap-gutter-md">
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Download Your Favourite Media
+            </h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+              One link. Multiple platforms. Simple downloads.
+            </p>
+          </div>
+
+          <!-- UNIVERSAL URL INPUT (THE ONLY URL INPUT ON THE ENTIRE HOMEPAGE) -->
+          <div id="universal-downloader" class="w-full max-w-3xl flex flex-col gap-gutter-md">
+            <form id="universal-download-form" novalidate class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant p-2 sm:p-2.5 shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-colors duration-state-change">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+                <!-- Input Wrapper: full-width placeholder on mobile, inline Paste/Clear on desktop -->
+                <div class="relative flex-1 flex flex-col sm:flex-row sm:items-center min-w-0 gap-gutter-xs sm:gap-0">
+                  <div class="relative flex-1 flex items-center min-w-0">
+                    <span class="material-symbols-outlined absolute left-3 text-outline text-[20px] pointer-events-none" aria-hidden="true">link</span>
+                    <label for="universal-media-url" class="sr-only">Universal media URL input</label>
+                    <input id="universal-media-url" type="url" inputmode="url" autocomplete="off" aria-describedby="universal-url-status" placeholder="Paste your video, image or media link here..." class="w-full border-0 bg-transparent pl-10 pr-3 sm:pr-32 py-3 font-mono text-mono-md text-on-surface placeholder:font-body placeholder:text-body-sm sm:placeholder:text-body-md placeholder:text-outline focus:ring-0 focus:outline-none">
+                  </div>
+                  <!-- Paste & Clear Controls: clean row on mobile so placeholder never clips, absolute right on sm+ -->
+                  <div class="flex sm:absolute sm:right-1.5 items-center justify-end gap-1.5 px-1 sm:px-0 pb-1 sm:pb-0">
+                    <button id="clear-url-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" aria-label="Clear link" class="hidden items-center justify-center px-2.5 py-1.5 rounded border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">Clear</span>
+                    </button>
+                    <button id="paste-url-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container hover:border-outline font-label text-label-md transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_paste</span>
+                      <span data-design-text-token="label-md">Paste</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Primary Download Button -->
+                <button id="download-submit-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99] transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-lg">Download</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- State Status Region: Processing, Success, and Error states -->
+            <div id="universal-url-status" aria-live="polite" class="flex flex-col gap-gutter-sm">
+              <!-- Processing State -->
+              <div id="state-processing" class="hidden rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md text-left">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-8 h-8 rounded bg-secondary-container text-on-secondary-container inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Analyzing link...</p>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Detecting platform and fetching available video, audio, and image formats.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Error State -->
+              <div id="state-error" role="alert" class="hidden rounded-lg border border-error/40 bg-error-container p-gutter-md text-left">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-start gap-gutter-sm">
+                    <span class="w-8 h-8 rounded bg-error text-on-error inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+                    </span>
+                    <div class="flex flex-col">
+                      <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-error-container">Unable to read this link</p>
+                      <p id="error-message-text" data-design-text-token="body-sm" class="text-body-sm text-on-error-container text-pretty">Please paste a valid public URL from Instagram, YouTube, Facebook, TikTok, Pinterest, X, or Reddit.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Success State -->
+              <div id="detection-result" class="hidden rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-md text-left">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant/60">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-8 h-8 rounded bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                    </span>
+                    <div class="min-w-0">
+                      <p id="detected-platform-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Detected: YouTube Video</p>
+                      <p id="detected-url-preview" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate max-w-md"></p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm self-start sm:self-auto">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Ready</span>
+                    <a href="../download-results/MediaXDownloadResults.html" data-design-text-token="label-md" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                      <span>View all options</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-gutter-sm">
+                  <a href="../download-results/MediaXDownloadResults.html" class="flex items-center justify-between px-gutter-md py-2.5 rounded border border-outline-variant bg-surface hover:border-primary hover:bg-surface-container-low transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">MP4 • 1080p HD</span>
+                    <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">download</span>
+                  </a>
+                  <a href="../download-results/MediaXDownloadResults.html" class="flex items-center justify-between px-gutter-md py-2.5 rounded border border-outline-variant bg-surface hover:border-primary hover:bg-surface-container-low transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">MP4 • 720p</span>
+                    <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">download</span>
+                  </a>
+                  <a href="../download-results/MediaXDownloadResults.html" class="flex items-center justify-between px-gutter-md py-2.5 rounded border border-outline-variant bg-surface hover:border-primary hover:bg-surface-container-low transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">MP3 • Audio 320k</span>
+                    <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">audiotrack</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Small Supported-Platform Icons Underneath the Universal Input -->
+            <div class="flex flex-wrap items-center justify-center gap-x-gutter-lg gap-y-gutter-sm pt-gutter-xs" aria-label="Supported platforms">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Auto-detects:</span>
+              <div class="flex flex-wrap items-center justify-center gap-gutter-md text-on-surface-variant">
+                <!-- Instagram -->
+                <span class="inline-flex items-center gap-1.5 text-label-sm font-label" title="Instagram">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+                  <span data-design-text-token="label-sm">Instagram</span>
+                </span>
+                <!-- YouTube -->
+                <span class="inline-flex items-center gap-1.5 text-label-sm font-label" title="YouTube">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"></path></svg>
+                  <span data-design-text-token="label-sm">YouTube</span>
+                </span>
+                <!-- Facebook -->
+                <span class="inline-flex items-center gap-1.5 text-label-sm font-label" title="Facebook">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                  <span data-design-text-token="label-sm">Facebook</span>
+                </span>
+                <!-- TikTok -->
+                <span class="inline-flex items-center gap-1.5 text-label-sm font-label" title="TikTok">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                  <span data-design-text-token="label-sm">TikTok</span>
+                </span>
+                <!-- Pinterest -->
+                <span class="inline-flex items-center gap-1.5 text-label-sm font-label" title="Pinterest">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 20l2-7"></path><path d="M10.7 13.7a3 3 0 1 0 3.8-4.4 3 3 0 0 0-4.2 2.2"></path></svg>
+                  <span data-design-text-token="label-sm">Pinterest</span>
+                </span>
+                <!-- X (Twitter) -->
+                <span class="inline-flex items-center gap-1.5 text-label-sm font-label" title="X (Twitter)">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16"></path><path d="M20 4L4 20"></path></svg>
+                  <span data-design-text-token="label-sm">X</span>
+                </span>
+                <!-- Reddit -->
+                <span class="inline-flex items-center gap-1.5 text-label-sm font-label" title="Reddit">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="14" r="7"></circle><circle cx="9.5" cy="13" r="1" fill="currentColor" stroke="none"></circle><circle cx="14.5" cy="13" r="1" fill="currentColor" stroke="none"></circle><path d="M12 7V4l3-1"></path></svg>
+                  <span data-design-text-token="label-sm">Reddit</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PLATFORM SUPPORT SECTION (INFORMATIONAL ONLY — NO URL INPUTS) -->
+      <section class="py-section-sm lg:py-section-lg bg-surface-container-low border-b border-outline-variant/60">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Supported Platforms
+              </h2>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+                MediaX recognizes links from major social networks automatically. Paste any public link into the universal bar above.
+              </p>
+            </div>
+            <a href="#universal-downloader" data-design-text-token="label-lg" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-primary-container transition-colors duration-state-change shrink-0">
+              <span>Paste a link above</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Instagram -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+                </div>
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Instagram</h3>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Reels &amp; Photos</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Save high-resolution Reels, video posts, and single or multi-photo carousels.</p>
+            </article>
+
+            <!-- YouTube -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"></path></svg>
+                </div>
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">YouTube</h3>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Videos &amp; Shorts</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Download standard videos, Shorts, and extracted MP3 audio in multiple resolutions.</p>
+            </article>
+
+            <!-- Facebook -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </div>
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Facebook</h3>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Reels &amp; Watch</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Grab public Facebook Watch videos, Reels, and shared clips in SD or HD.</p>
+            </article>
+
+            <!-- TikTok -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                </div>
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">TikTok</h3>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Clips &amp; Sounds</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Save vertical TikTok videos in MP4 format or extract the background sound.</p>
+            </article>
+
+            <!-- Pinterest -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 20l2-7"></path><path d="M10.7 13.7a3 3 0 1 0 3.8-4.4 3 3 0 0 0-4.2 2.2"></path></svg>
+                </div>
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Pinterest</h3>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pins &amp; Images</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Download full-size Pinterest images, GIFs, and video pins in original quality.</p>
+            </article>
+
+            <!-- X (Twitter) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16"></path><path d="M20 4L4 20"></path></svg>
+                </div>
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">X (Twitter)</h3>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Videos &amp; GIFs</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Save embedded X videos, animated GIFs, and high-resolution post images.</p>
+            </article>
+
+            <!-- Reddit -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="14" r="7"></circle><circle cx="9.5" cy="13" r="1" fill="currentColor" stroke="none"></circle><circle cx="14.5" cy="13" r="1" fill="currentColor" stroke="none"></circle><path d="M12 7V4l3-1"></path></svg>
+                </div>
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Reddit</h3>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Clips &amp; Galleries</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Download Reddit-hosted videos with merged audio tracks and post galleries.</p>
+            </article>
+
+            <!-- Other Supported Platforms -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change">
+              <header class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">public</span>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">More Platforms</h3>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Vimeo &amp; Threads</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Paste any public media URL into the universal input to check instant support.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. AVAILABLE TOOLS SECTION -->
+      <section id="all-tools" class="py-section-sm lg:py-section-lg bg-surface border-b border-outline-variant/60">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Available Tools
+            </h2>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              Every format works through the same universal input bar—no switching pages or hunting for separate downloaders.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Tool 1: Social Media Downloader -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary/60 transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">share</span>
+                </div>
+                <header>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Social Media Downloader</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-1.5 text-pretty">Save Reels, Shorts, Stories, and public posts across every supported social platform.</p>
+                </header>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant/50">
+                <a href="#universal-downloader" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Try in universal bar</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Tool 2: Video Downloader -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary/60 transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">movie</span>
+                </div>
+                <header>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Video Downloader</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-1.5 text-pretty">Download crisp MP4 videos in 480p, 720p, 1080p HD, or 4K when available.</p>
+                </header>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant/50">
+                <a href="#universal-downloader" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Try in universal bar</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Tool 3: Audio Downloader -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary/60 transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">music_note</span>
+                </div>
+                <header>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Audio Downloader</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-1.5 text-pretty">Extract clean MP3 or M4A audio tracks directly from supported video links.</p>
+                </header>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant/50">
+                <a href="#universal-downloader" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Try in universal bar</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Tool 4: Image Downloader -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary/60 transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">image</span>
+                </div>
+                <header>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Image Downloader</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-1.5 text-pretty">Save high-resolution photos, thumbnails, and image carousels in original quality.</p>
+                </header>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant/50">
+                <a href="#universal-downloader" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Try in universal bar</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HOW IT WORKS -->
+      <section id="how-it-works" class="py-section-sm lg:py-section-lg bg-surface-container-low border-b border-outline-variant/60">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              How It Works
+            </h2>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              Four quick steps from link to saved file—with zero configuration.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Step 1 -->
+            <div class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container">Step 1</span>
+                <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">content_copy</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Copy a media link</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Copy the URL of any public video, photo, or post from your browser or app.</p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container">Step 2</span>
+                <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">content_paste</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Paste it into the universal input</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Drop your link into the single MediaX search bar using the Paste button.</p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container">Step 3</span>
+                <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">travel_explore</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">The website detects the platform</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">MediaX automatically identifies the source platform and available media formats.</p>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container">Step 4</span>
+                <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">download_done</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Choose an available download option</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Pick your preferred video resolution, audio bitrate, or original image and save.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. WHY MEDIAX -->
+      <section id="about-us" class="py-section-sm lg:py-section-lg bg-surface border-b border-outline-variant/60">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Why MediaX
+            </h2>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              Built to stay fast, uncluttered, and accessible on every device you use.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Feature 1 -->
+            <div class="flex items-start gap-gutter-md p-gutter-lg rounded-lg border border-outline-variant bg-surface-container-lowest">
+              <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sell</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Free to use</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Core video, photo, and audio downloads are free with no paywalls.</p>
+              </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="flex items-start gap-gutter-md p-gutter-lg rounded-lg border border-outline-variant bg-surface-container-lowest">
+              <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">no_accounts</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">No mandatory registration</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Start downloading immediately—no sign-ups, passwords, or email verification.</p>
+              </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="flex items-start gap-gutter-md p-gutter-lg rounded-lg border border-outline-variant bg-surface-container-lowest">
+              <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">all_inclusive</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">No daily download quotas</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Save as many public media files as you need without artificial daily caps.</p>
+              </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="flex items-start gap-gutter-md p-gutter-lg rounded-lg border border-outline-variant bg-surface-container-lowest">
+              <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">hub</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Multiple supported platforms</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Instagram, YouTube, Facebook, TikTok, Pinterest, X, Reddit, and more in one place.</p>
+              </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="flex items-start gap-gutter-md p-gutter-lg rounded-lg border border-outline-variant bg-surface-container-lowest">
+              <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">hd</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Available quality options</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Choose HD video, standard MP4, or extracted audio depending on the source file.</p>
+              </div>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="flex items-start gap-gutter-md p-gutter-lg rounded-lg border border-outline-variant bg-surface-container-lowest">
+              <span class="w-10 h-10 rounded bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">devices</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Mobile and desktop compatible</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant text-pretty">Works smoothly in Chrome, Safari, Firefox, and Edge on phones, tablets, and desktops.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ SECTION -->
+      <section id="faq" class="py-section-sm lg:py-section-lg bg-surface-container-low">
+        <div class="max-w-3xl mx-auto px-gutter-md sm:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Frequently Asked Questions
+            </h2>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              Answers about supported platforms, quality options, audio extraction, and privacy.
+            </p>
+          </div>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-md">
+            <!-- FAQ 1 -->
+            <details open class="group rounded-lg border border-outline-variant bg-surface-container-lowest open:border-outline transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-5 cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-lg">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Which platforms are supported by MediaX?</span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-5 pt-0">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">MediaX supports public links from Instagram, YouTube, Facebook, TikTok, Pinterest, X (Twitter), Reddit, and several other public media hosts. You only need to paste the link into the single universal input field at the top of the page.</p>
+              </div>
+            </details>
+
+            <!-- FAQ 2 -->
+            <details class="group rounded-lg border border-outline-variant bg-surface-container-lowest open:border-outline transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-5 cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-lg">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">What video quality options are available?</span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-5 pt-0">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">Available resolutions depend on the original upload. When the source provides HD or 4K streams, MediaX lists options such as 1080p, 720p, and 480p MP4 so you can pick the file size and clarity you prefer.</p>
+              </div>
+            </details>
+
+            <!-- FAQ 3 -->
+            <details class="group rounded-lg border border-outline-variant bg-surface-container-lowest open:border-outline transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-5 cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-lg">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Can I extract audio from a video link?</span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-5 pt-0">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">Yes. When you paste a video link into the universal input, MediaX offers audio-only download options (such as MP3 or M4A) alongside the video formats whenever an audio stream is available.</p>
+              </div>
+            </details>
+
+            <!-- FAQ 4 -->
+            <details class="group rounded-lg border border-outline-variant bg-surface-container-lowest open:border-outline transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-5 cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-lg">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Are there any daily download limits or account requirements?</span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-5 pt-0">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">No. MediaX is free to use without creating an account, and there are no daily download quotas. Downloaded files save directly to your device&#39;s default Downloads folder.</p>
+              </div>
+            </details>
+
+            <!-- FAQ 5 -->
+            <details class="group rounded-lg border border-outline-variant bg-surface-container-lowest open:border-outline transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-5 cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-lg">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">How does MediaX handle my privacy and pasted links?</span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-5 pt-0">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">MediaX processes only the public URL you paste to fetch available download links and does not store your download history or require personal information. Please respect copyright and platform terms when saving media.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer id="contact" class="bg-inverse-surface text-inverse-on-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-12 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-outline/30">
+          <!-- Footer Brand -->
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="#home" class="inline-flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12"></path>
+                  <path d="m7 11 5 5 5-5"></path>
+                  <path d="M5 20h14"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-inverse-on-surface">MediaX</span>
+            </a>
+            <p data-design-text-token="body-sm" class="text-body-sm text-outline-variant">Download Everything. One Place.</p>
+          </div>
+
+          <!-- Footer Links -->
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm">
+            <a href="#about-us" data-design-text-token="label-md" class="font-label text-label-md text-inverse-on-surface hover:text-secondary-container transition-colors duration-state-change">About</a>
+            <a href="mailto:support@mediax.app" data-design-text-token="label-md" class="font-label text-label-md text-inverse-on-surface hover:text-secondary-container transition-colors duration-state-change">Contact</a>
+            <a href="#faq" data-design-text-token="label-md" class="font-label text-label-md text-inverse-on-surface hover:text-secondary-container transition-colors duration-state-change">Privacy Policy</a>
+            <a href="#faq" data-design-text-token="label-md" class="font-label text-label-md text-inverse-on-surface hover:text-secondary-container transition-colors duration-state-change">Terms of Service</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="text-body-sm text-outline-variant">© 2026 MediaX. All rights reserved.</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-outline-variant text-balance">For personal, non-commercial use with public media links.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var menuDrawer = document.getElementById('mobile-nav-drawer');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+
+      if (menuToggle && menuDrawer && menuIcon) {
+        menuToggle.addEventListener('click', function () {
+          var isHidden = menuDrawer.classList.contains('hidden');
+          menuDrawer.classList.toggle('hidden');
+          menuToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          menuIcon.textContent = isHidden ? 'close' : 'menu';
+        });
+      }
+
+      var form = document.getElementById('universal-download-form');
+      var urlInput = document.getElementById('universal-media-url');
+      var pasteBtn = document.getElementById('paste-url-btn');
+      var clearBtn = document.getElementById('clear-url-btn');
+      var stateProcessing = document.getElementById('state-processing');
+      var stateError = document.getElementById('state-error');
+      var errorMessageText = document.getElementById('error-message-text');
+      var resultBox = document.getElementById('detection-result');
+      var detectedTitle = document.getElementById('detected-platform-title');
+      var detectedPreview = document.getElementById('detected-url-preview');
+      var processTimer = null;
+
+      function hideAllStates() {
+        if (stateProcessing) stateProcessing.classList.add('hidden');
+        if (stateError) stateError.classList.add('hidden');
+        if (resultBox) resultBox.classList.add('hidden');
+        if (urlInput) urlInput.removeAttribute('aria-invalid');
+      }
+
+      function detectPlatform(url) {
+        var lower = url.toLowerCase();
+        if (lower.indexOf('instagram.com') !== -1) return 'Instagram Media';
+        if (lower.indexOf('youtube.com') !== -1 || lower.indexOf('youtu.be') !== -1) return 'YouTube Video';
+        if (lower.indexOf('facebook.com') !== -1 || lower.indexOf('fb.watch') !== -1) return 'Facebook Video';
+        if (lower.indexOf('tiktok.com') !== -1) return 'TikTok Clip';
+        if (lower.indexOf('pinterest.com') !== -1 || lower.indexOf('pin.it') !== -1) return 'Pinterest Pin';
+        if (lower.indexOf('twitter.com') !== -1 || lower.indexOf('x.com') !== -1) return 'X (Twitter) Media';
+        if (lower.indexOf('reddit.com') !== -1 || lower.indexOf('redd.it') !== -1) return 'Reddit Media';
+        return 'Supported Media Link';
+      }
+
+      function isValidUrl(val) {
+        return /^https?:\/\/.+\..+/i.test(val);
+      }
+
+      function syncClearVisibility() {
+        if (!urlInput || !clearBtn) return;
+        if (urlInput.value.trim().length > 0) {
+          clearBtn.classList.remove('hidden');
+          clearBtn.classList.add('inline-flex');
+        } else {
+          clearBtn.classList.add('hidden');
+          clearBtn.classList.remove('inline-flex');
+          hideAllStates();
+        }
+      }
+
+      if (urlInput) {
+        urlInput.addEventListener('input', function () {
+          if (stateError) stateError.classList.add('hidden');
+          urlInput.removeAttribute('aria-invalid');
+          syncClearVisibility();
+        });
+      }
+
+      if (clearBtn && urlInput) {
+        clearBtn.addEventListener('click', function () {
+          if (processTimer) clearTimeout(processTimer);
+          urlInput.value = '';
+          syncClearVisibility();
+          urlInput.focus();
+        });
+      }
+
+      if (pasteBtn && urlInput) {
+        pasteBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            navigator.clipboard.readText().then(function (text) {
+              urlInput.value = text && text.trim() ? text.trim() : 'https://www.youtube.com/watch?v=mediax-4k-workflow';
+              syncClearVisibility();
+            }).catch(function () {
+              urlInput.value = 'https://www.youtube.com/watch?v=mediax-4k-workflow';
+              syncClearVisibility();
+            });
+          } else {
+            urlInput.value = 'https://www.youtube.com/watch?v=mediax-4k-workflow';
+            syncClearVisibility();
+          }
+        });
+      }
+
+      if (form && urlInput && resultBox && detectedTitle && detectedPreview) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (processTimer) clearTimeout(processTimer);
+          var val = urlInput.value.trim();
+          hideAllStates();
+
+          if (!val || !isValidUrl(val)) {
+            urlInput.setAttribute('aria-invalid', 'true');
+            if (errorMessageText) {
+              errorMessageText.textContent = !val
+                ? 'Please paste a media link before clicking Download.'
+                : 'That link does not look like a valid public URL. Include https:// and try again.';
+            }
+            if (stateError) stateError.classList.remove('hidden');
+            urlInput.focus();
+            return;
+          }
+
+          if (stateProcessing) stateProcessing.classList.remove('hidden');
+          processTimer = setTimeout(function () {
+            if (stateProcessing) stateProcessing.classList.add('hidden');
+            detectedTitle.textContent = 'Detected: ' + detectPlatform(val);
+            detectedPreview.textContent = val;
+            resultBox.classList.remove('hidden');
+          }, 550);
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>
